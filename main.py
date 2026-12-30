@@ -79,11 +79,19 @@ intents.typing = True
 client = discord.Client(intents=intents)
 tree = discord.app_commands.CommandTree(client)
 
+@tasks.loop(seconds=3600)
+async def loops():
+    os.execv(sys.executable, [sys.executable] + sys.argv)
+
 
 @client.event
 async def on_ready():
     logger.info('Connect OK id:{0}'.format(client.user.id))
     logger.info('Invite link: https://discord.com/oauth2/authorize?client_id={}'.format(client.user.id))
+
+    if True:
+        loops.start()
+        logger.info('Started: Loop Task')
 
     await client.change_presence(
         status=discord.Status.online,
