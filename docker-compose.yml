@@ -12,8 +12,14 @@ services:
         bind:
           create_host_path: true
       - type: bind
-        source: ./log
+        source: ./app_log
         target: /log/custom
+        read_only: false
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./app_etc
+        target: /etc/custom
         read_only: false
         bind:
           create_host_path: true
