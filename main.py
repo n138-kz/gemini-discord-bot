@@ -223,6 +223,12 @@ async def on_message(message):
         logger.warning('Channel type is not text channel')
         return
 
+    # ユーザごとの設定読込み
+    USER_CONFIG_DATA = None
+    with open(USER_CONFIG, 'r', encoding='utf-8') as f:
+        USER_CONFIG_DATA = json.load(f)
+
+
 # botを起動
 def main():
     logger.info('Connecting to Discord API')
