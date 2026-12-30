@@ -83,11 +83,26 @@ tree = discord.app_commands.CommandTree(client)
 async def loops():
     os.execv(sys.executable, [sys.executable] + sys.argv)
 
+@tree.command(name="ping",description="Botのレイテンシを測定します。")
+async def ping(interaction: discord.Interaction):
+    # Ping値を秒単位で取得
+    raw_ping = client.latency
+
+    # ミリ秒に変換して丸める
+    ping = round(raw_ping * 1000)
+
+    # 送信する
+    await interaction.response.send_message(f"Pong!\nBot RTT: {ping}ms", ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
 
 @client.event
 async def on_ready():
     logger.info('Connect OK id:{0}'.format(client.user.id))
     logger.info('Invite link: https://discord.com/oauth2/authorize?client_id={}'.format(client.user.id))
+
+    # スラッシュコマンドを同期
+    if True:
+        await tree.sync()
+        logger.info('Started: Sync Tree Commands')
 
     if True:
         loops.start()
