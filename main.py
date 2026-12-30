@@ -59,6 +59,7 @@ from dotenv import load_dotenv
 from google import genai
 
 APP_VERSION = '0.9'
+INIT_TIME = datetime.datetime.now(datetime.timezone.utc)
 
 logger.info(datetime.datetime.now(ZoneInfo("Asia/Tokyo")))
 
@@ -114,6 +115,7 @@ async def help(interaction: discord.Interaction):
     embed = discord.Embed(
         title = "/help",
         description = f"Version: {APP_VERSION}",
+        timestamp = INIT_TIME
     )
     embed.add_field(name = "/help", value = "コマンドヘルプを表示します。", inline = False)
     embed.add_field(name = "/ping", value = "Botのレイテンシを測定します。", inline = False)
