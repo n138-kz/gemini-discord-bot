@@ -94,12 +94,34 @@ async def loops():
 
 @tree.command(name="help",description="コマンドヘルプを表示します。")
 async def help(interaction: discord.Interaction):
-    text = ''
-    text += ''
-    text += '/help\n'
-    text += f'Version: {APP_VERSION}\n'
-    text += '\n'
-    await interaction.response.send_message(text, ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
+    logger.info((
+        f'command: {interaction.command.name if interaction.command else None} '
+        f'user.id: {interaction.user.id} '
+        f'guild.id: {interaction.guild_id} '
+        f'channel.id: {interaction.channel_id} '
+    ))
+    logger.debug(f'command: {interaction.command.name if interaction.command else None}')
+    logger.debug(f'user.id: {interaction.user.id}')
+    logger.debug(f'user.username: {interaction.user.name}')
+    logger.debug(f'user.global_name: {interaction.user.global_name}')
+    logger.debug(f'user.nickname: {getattr(interaction.user, "display_name", None)}')
+    logger.debug(f'guild.id: {interaction.guild_id}')
+    logger.debug(f'guild.name: {interaction.guild.name if interaction.guild else None}')
+    logger.debug(f'channel.id: {interaction.channel_id}')
+    logger.debug(f'channel.name: {getattr(interaction.channel, "name", None)}')
+
+    embed = discord.Embed(
+        title="/help",
+        description=f"Version: {APP_VERSION}",
+    )
+    embed.add_field(name="/help", value="コマンドヘルプを表示します。", inline=False)
+    embed.add_field(name="/ping", value="Botのレイテンシを測定します。", inline=False)
+    embed.add_field(
+        name="/authorize",
+        value="Google Gemini AI tokenを設定します。再設定する場合もこちら",
+        inline=False,
+    )
+    await interaction.response.send_message(embed=embed, ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
 
 @tree.command(name="ping",description="Botのレイテンシを測定します。")
 async def ping(interaction: discord.Interaction):
