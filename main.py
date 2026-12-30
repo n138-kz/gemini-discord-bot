@@ -55,6 +55,8 @@ import datetime
 import math
 from dotenv import load_dotenv
 
+APP_VERSION = '0.9-dev-r20261230'
+
 load_dotenv()
 TOKEN_DISCORD=os.environ['TOKEN_DISCORD']
 if len(TOKEN_DISCORD) > 0:
