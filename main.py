@@ -73,7 +73,7 @@ else:
 USER_CONFIG = '/etc/custom/user.json'
 if not os.path.exists(USER_CONFIG):
     with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
-        json.dump([], f, ensure_ascii = False, indent = 4)
+        json.dump({}, f, ensure_ascii = False, indent = 4)
 
 logger.info(f'develop_mode: {os.environ.get('develop_mode', 0)}')
 if int(os.environ.get('develop_mode', 0)) == 1:
