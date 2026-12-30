@@ -6,10 +6,14 @@ services:
     restart: always
     volumes:
       - type: bind
-        source: ./
-        target: /media/
+        source: .
+        target: /media
         read_only: true
+        bind:
+          create_host_path: true
       - type: bind
-        source: ./log/
-        target: /log/custom/
+        source: ./log
+        target: /log/custom
         read_only: false
+        bind:
+          create_host_path: true
