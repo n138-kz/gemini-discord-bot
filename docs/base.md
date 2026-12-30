@@ -29,7 +29,4 @@ flowchart TB
   node_102 --> node_202
   node_202 --> node_22
 
-
 ```
-
-###
