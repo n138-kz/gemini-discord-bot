@@ -125,14 +125,37 @@ async def help(interaction: discord.Interaction):
 
 @tree.command(name="ping",description="Botのレイテンシを測定します。")
 async def ping(interaction: discord.Interaction):
+    logger.info((
+        f'command: {interaction.command.name if interaction.command else None} '
+        f'user.id: {interaction.user.id} '
+        f'guild.id: {interaction.guild_id} '
+        f'channel.id: {interaction.channel_id} '
+    ))
+    logger.debug(f'command: {interaction.command.name if interaction.command else None}')
+    logger.debug(f'user.id: {interaction.user.id}')
+    logger.debug(f'user.username: {interaction.user.name}')
+    logger.debug(f'user.global_name: {interaction.user.global_name}')
+    logger.debug(f'user.nickname: {getattr(interaction.user, "display_name", None)}')
+    logger.debug(f'guild.id: {interaction.guild_id}')
+    logger.debug(f'guild.name: {interaction.guild.name if interaction.guild else None}')
+    logger.debug(f'channel.id: {interaction.channel_id}')
+    logger.debug(f'channel.name: {getattr(interaction.channel, "name", None)}')
+
     # Ping値を秒単位で取得
     raw_ping = client.latency
 
     # ミリ秒に変換して丸める
-    ping = round(raw_ping * 1000)
+    ping = round(raw_ping * 10**3)
+
+    embed = discord.Embed(
+        title="/ping",
+        description=f"Pong! Bot RTT: {ping}ms",
+        timestamp=datetime.datetime.now(datetime.timezone.utc),
+    )
+    logger.info(f'Ping/Pong: {ping}ms')
 
     # 送信する
-    await interaction.response.send_message(f"Pong!\nBot RTT: {ping}ms", ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
+    await interaction.response.send_message(embed=embed, ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
 
 @client.event
 async def on_ready():
