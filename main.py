@@ -57,7 +57,7 @@ from zoneinfo import ZoneInfo
 import math
 from dotenv import load_dotenv
 
-APP_VERSION = '0.9-dev-r20261230'
+APP_VERSION = '0.9'
 
 logger.info(datetime.datetime.now(ZoneInfo("Asia/Tokyo")))
 
