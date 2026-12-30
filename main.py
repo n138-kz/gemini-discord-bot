@@ -53,10 +53,13 @@ import discord
 from discord.ext import commands, tasks
 import json
 import datetime
+from zoneinfo import ZoneInfo
 import math
 from dotenv import load_dotenv
 
 APP_VERSION = '0.9-dev-r20261230'
+
+logger.info(datetime.datetime.now(ZoneInfo("Asia/Tokyo")))
 
 load_dotenv()
 TOKEN_DISCORD=os.environ['TOKEN_DISCORD']

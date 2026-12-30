@@ -5,6 +5,8 @@ services:
       dockerfile: ./build-env/Dockerfile
     restart: unless-stopped
     init: true
+    environment:
+      - TZ=Asia/Tokyo
     volumes:
       - type: bind
         source: .
