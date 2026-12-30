@@ -78,7 +78,7 @@ if not os.path.exists(USER_CONFIG):
 
 logger.info(f'develop_mode: {os.environ.get('develop_mode', 0)}')
 if int(os.environ.get('develop_mode', 0)) == 1:
-    APP_VERSION += f'-dev-r{datetime.datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y%m%d")}'
+    APP_VERSION += f'-dev-r{datetime.datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y%m%d-%H%M%S")}'
 logger.info(f'APP_VERSION: {APP_VERSION}')
 
 intents = discord.Intents.default()
