@@ -64,8 +64,8 @@ logger.info(datetime.datetime.now(ZoneInfo("Asia/Tokyo")))
 load_dotenv()
 TOKEN_DISCORD=os.environ['TOKEN_DISCORD']
 if len(TOKEN_DISCORD) > 0:
-    logger.info('Load & set the token DISCORD {}'.format(
-        hashlib.sha1(TOKEN_DISCORD.encode()).hexdigest()
+    logger.info('Load & set the token DISCORD: {}'.format(
+        hashlib.sha256(TOKEN_DISCORD.encode()).hexdigest()[:10]
     ))
 else:
     raise ValueError('Require the token.discord')
