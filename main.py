@@ -182,14 +182,13 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
             USER_CONFIG_DATA = json.load(f)
 
         logger.info(USER_CONFIG_DATA)
-        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['apikey'] = apikey
+        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo"))
         USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['global_name'] = interaction.user.global_name
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['nickname'] = getattr(interaction.user, "display_name", None)
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['created_at'] = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
         logger.info(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
