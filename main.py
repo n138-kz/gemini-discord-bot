@@ -219,7 +219,7 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
 
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
-@tree.command(name = "modelchange", description = "使用するAI modelを変更します。")
+@tree.command(name = "modelchange", description = "使用するAI modelを変更します。\nhttps://aistudio.google.com/docs#meet-the-models")
 @discord.app_commands.choices(model=[
     discord.app_commands.Choice(name="<default>gemini-3.1-flash-lite", value="gemini-3.1-flash-lite"),
     discord.app_commands.Choice(name="[Gemini 4]gemini-4-carbon", value="gemini-4-carbon"),
