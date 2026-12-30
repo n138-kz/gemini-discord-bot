@@ -75,6 +75,11 @@ if not os.path.exists(USER_CONFIG):
     with open(USER_CONFIG, 'w', encoding='utf-8') as f:
         json.dump([], f, ensure_ascii=False, indent=4)
 
+logger.info(f'develop_mode: {os.environ.get('develop_mode', 0)}')
+if int(os.environ.get('develop_mode', 0))==1:
+    APP_VERSION += f'-dev-r{datetime.datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y%m%d")}'
+logger.info(f'APP_VERSION: {APP_VERSION}')
+
 intents = discord.Intents.default()
 intents.message_content = True
 intents.reactions = True

@@ -7,6 +7,7 @@ services:
     init: true
     environment:
       - TZ=Asia/Tokyo
+      - develop_mode=1
     volumes:
       - type: bind
         source: .
