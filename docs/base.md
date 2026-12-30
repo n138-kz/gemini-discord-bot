@@ -10,7 +10,7 @@ flowchart TB
   node_13["Discord認証\nclient.run()"]
   node_19["起動完了\non_ready()"]
 
-  node_21["生成リクエスト\non_message()"]
+  node_21["生成リクエスト\n@tree.command()"]
   node_22["設定読込み"]
 
   node_101@{shape: doc, label: ".env"}
