@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: ./build-env/Dockerfile
-    restart: always
+    restart: no
     volumes:
       - type: bind
         source: .
