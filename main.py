@@ -89,7 +89,8 @@ tree = discord.app_commands.CommandTree(client)
 
 @tasks.loop(seconds=3600)
 async def loops():
-    os.execv(sys.executable, [sys.executable] + sys.argv)
+    pass
+    # os.execv(sys.executable, [sys.executable] + sys.argv)
 
 @tree.command(name="help",description="コマンドヘルプを表示します。")
 async def help(interaction: discord.Interaction):
