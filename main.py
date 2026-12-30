@@ -212,7 +212,7 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
 
         embed = discord.Embed(
             title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
-            description = "Attribute Error Occurred",
+            description = "Error Occurred",
             color = 0xE0115F,
             timestamp = datetime.datetime.now(datetime.timezone.utc),
         )
