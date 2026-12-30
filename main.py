@@ -157,6 +157,64 @@ async def ping(interaction: discord.Interaction):
     # 送信する
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
+@tree.command(name = "authorize", description = "Google Gemini API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys")
+async def authorize_1(interaction: discord.Interaction, apikey: str):
+    logger.info((
+        f'command: {interaction.command.name if interaction.command else None} '
+        f'user.id: {interaction.user.id} '
+        f'guild.id: {interaction.guild_id} '
+        f'channel.id: {interaction.channel_id} '
+    ))
+    logger.debug(f'command: {interaction.command.name if interaction.command else None}')
+    logger.debug(f'user.id: {interaction.user.id}')
+    logger.debug(f'user.username: {interaction.user.name}')
+    logger.debug(f'user.global_name: {interaction.user.global_name}')
+    logger.debug(f'user.nickname: {getattr(interaction.user, "display_name", None)}')
+    logger.debug(f'guild.id: {interaction.guild_id}')
+    logger.debug(f'guild.name: {interaction.guild.name if interaction.guild else None}')
+    logger.debug(f'channel.id: {interaction.channel_id}')
+    logger.debug(f'channel.name: {getattr(interaction.channel, "name", None)}')
+
+    try:
+        # ユーザごとの設定読込み
+        USER_CONFIG_DATA = None
+        with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
+            USER_CONFIG_DATA = json.load(f)
+
+        logger.info(USER_CONFIG_DATA)
+        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['apikey'] = apikey
+        USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['global_name'] = interaction.user.global_name
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['nickname'] = getattr(interaction.user, "display_name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['created_at'] = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+        logger.info(USER_CONFIG_DATA)
+
+        with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
+            json.dump(USER_CONFIG_DATA, f, ensure_ascii = False, indent = 4)
+
+        embed = discord.Embed(
+            title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
+            description = "慎重に書き込みました",
+            color = 0x00A968,
+            timestamp = datetime.datetime.now(datetime.timezone.utc),
+        )
+    except (Exception) as e:
+        tb = traceback.extract_tb(sys.exc_info()[2])[-1]
+        err_type = type(e).__name__
+        logger.error(f"[{err_type}] {tb.filename}:{tb.lineno} ({tb.name}) - {e}")
+
+        embed = discord.Embed(
+            title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
+            description = "Attribute Error Occurred",
+            color = 0xE0115F,
+            timestamp = datetime.datetime.now(datetime.timezone.utc),
+        )
+
+    await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
+
 @client.event
 async def on_ready():
     logger.info('Connect OK id: {0}'.format(client.user.id))
