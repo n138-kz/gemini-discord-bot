@@ -197,7 +197,7 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
 
         embed = discord.Embed(
             title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
-            description = "慎重に書き込みました",
+            description = "編集内容は全て注意深く記録されています。",
             color = 0x00A968,
             timestamp = datetime.datetime.now(datetime.timezone.utc),
         )
