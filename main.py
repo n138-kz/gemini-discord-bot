@@ -122,6 +122,11 @@ async def help(interaction: discord.Interaction):
         value = "Google Gemini AI API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys",
         inline = False,
     )
+    embed.add_field(
+        name = "/modelchange",
+        value = "使用するAI modelを変更します。\nhttps://aistudio.google.com/docs#meet-the-models",
+        inline = False,
+    )
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
 @tree.command(name = "ping", description = "Botのレイテンシを測定します。")
