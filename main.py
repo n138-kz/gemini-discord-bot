@@ -158,7 +158,7 @@ async def ping(interaction: discord.Interaction):
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
 @tree.command(name = "authorize", description = "Google Gemini API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys")
-async def authorize_1(interaction: discord.Interaction, apikey: str):
+async def googleai_1(interaction: discord.Interaction, apikey: str):
     logger.info((
         f'command: {interaction.command.name if interaction.command else None} '
         f'user.id: {interaction.user.id} '
