@@ -119,7 +119,7 @@ async def help(interaction: discord.Interaction):
     embed.add_field(name = "/ping", value = "Botのレイテンシを測定します。", inline = False)
     embed.add_field(
         name = "/authorize",
-        value = "Google Gemini API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys",
+        value = "Google Gemini AI API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys",
         inline = False,
     )
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
@@ -158,7 +158,7 @@ async def ping(interaction: discord.Interaction):
     # 送信する
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
-@tree.command(name = "authorize", description = "Google Gemini API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys")
+@tree.command(name = "authorize", description = "Google Gemini AI API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys")
 async def googleai_1(interaction: discord.Interaction, apikey: str):
     logger.info((
         f'command: {interaction.command.name if interaction.command else None} '
