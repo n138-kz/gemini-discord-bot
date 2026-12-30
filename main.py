@@ -1,4 +1,4 @@
-from logging import getLogger,config as logging_conf
+from logging import getLogger, config as logging_conf
 logger_config = {}
 logger_config['version'] = 1
 logger_config['disable_existing_loggers'] = False
@@ -46,7 +46,7 @@ logging_conf.dictConfig(logger_config)
 logger = getLogger(__name__)
 logger.info('Init')
 
-import os,sys
+import os, sys
 import hashlib
 import traceback
 import discord
@@ -62,7 +62,7 @@ APP_VERSION = '0.9'
 logger.info(datetime.datetime.now(ZoneInfo("Asia/Tokyo")))
 
 load_dotenv()
-TOKEN_DISCORD=os.environ['TOKEN_DISCORD']
+TOKEN_DISCORD = os.environ['TOKEN_DISCORD']
 if len(TOKEN_DISCORD) > 0:
     logger.info('Load & set the token DISCORD: {}'.format(
         hashlib.sha256(TOKEN_DISCORD.encode()).hexdigest()[:10]
@@ -70,13 +70,13 @@ if len(TOKEN_DISCORD) > 0:
 else:
     raise ValueError('Require the token.discord')
 
-USER_CONFIG='/etc/custom/user.json'
+USER_CONFIG = '/etc/custom/user.json'
 if not os.path.exists(USER_CONFIG):
-    with open(USER_CONFIG, 'w', encoding='utf-8') as f:
-        json.dump([], f, ensure_ascii=False, indent=4)
+    with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
+        json.dump([], f, ensure_ascii = False, indent = 4)
 
 logger.info(f'develop_mode: {os.environ.get('develop_mode', 0)}')
-if int(os.environ.get('develop_mode', 0))==1:
+if int(os.environ.get('develop_mode', 0)) == 1:
     APP_VERSION += f'-dev-r{datetime.datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y%m%d")}'
 logger.info(f'APP_VERSION: {APP_VERSION}')
 
@@ -84,15 +84,15 @@ intents = discord.Intents.default()
 intents.message_content = True
 intents.reactions = True
 intents.typing = True
-client = discord.Client(intents=intents)
+client = discord.Client(intents = intents)
 tree = discord.app_commands.CommandTree(client)
 
-@tasks.loop(seconds=3600)
+@tasks.loop(seconds = 3600)
 async def loops():
     pass
     # os.execv(sys.executable, [sys.executable] + sys.argv)
 
-@tree.command(name="help",description="コマンドヘルプを表示します。")
+@tree.command(name = "help", description = "コマンドヘルプを表示します。")
 async def help(interaction: discord.Interaction):
     logger.info((
         f'command: {interaction.command.name if interaction.command else None} '
@@ -111,19 +111,19 @@ async def help(interaction: discord.Interaction):
     logger.debug(f'channel.name: {getattr(interaction.channel, "name", None)}')
 
     embed = discord.Embed(
-        title="/help",
-        description=f"Version: {APP_VERSION}",
+        title = "/help",
+        description = f"Version: {APP_VERSION}",
     )
-    embed.add_field(name="/help", value="コマンドヘルプを表示します。", inline=False)
-    embed.add_field(name="/ping", value="Botのレイテンシを測定します。", inline=False)
+    embed.add_field(name = "/help", value = "コマンドヘルプを表示します。", inline = False)
+    embed.add_field(name = "/ping", value = "Botのレイテンシを測定します。", inline = False)
     embed.add_field(
-        name="/authorize",
-        value="Google Gemini AI tokenを設定します。再設定する場合もこちら",
-        inline=False,
+        name = "/authorize",
+        value = "Google Gemini AI tokenを設定します。再設定する場合もこちら",
+        inline = False,
     )
-    await interaction.response.send_message(embed=embed, ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
+    await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
-@tree.command(name="ping",description="Botのレイテンシを測定します。")
+@tree.command(name = "ping", description = "Botのレイテンシを測定します。")
 async def ping(interaction: discord.Interaction):
     logger.info((
         f'command: {interaction.command.name if interaction.command else None} '
@@ -148,14 +148,14 @@ async def ping(interaction: discord.Interaction):
     ping = round(raw_ping * 10**3)
 
     embed = discord.Embed(
-        title="/ping",
-        description=f"Pong! Bot RTT: {ping}ms",
-        timestamp=datetime.datetime.now(datetime.timezone.utc),
+        title = "/ping",
+        description = f"Pong! Bot RTT: {ping}ms",
+        timestamp = datetime.datetime.now(datetime.timezone.utc),
     )
     logger.info(f'Ping/Pong: {ping}ms')
 
     # 送信する
-    await interaction.response.send_message(embed=embed, ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
+    await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
 @client.event
 async def on_ready():
@@ -172,8 +172,8 @@ async def on_ready():
         logger.info('Started: Loop Task')
 
     await client.change_presence(
-        status=discord.Status.online,
-        activity=discord.CustomActivity(name=client.user.name)
+        status = discord.Status.online,
+        activity = discord.CustomActivity(name = client.user.name)
     )
     logger.info('Change presence to {}'.format(discord.Status.online))
 
@@ -251,16 +251,16 @@ async def on_message_edit(before, after):
 @client.event
 async def on_message(message):
     # 変数初期化
-    timeu=datetime.datetime.now(datetime.timezone.utc)
-    title=None
-    descr=None
-    color=0x000000
-    color_custom={
+    timeu = datetime.datetime.now(datetime.timezone.utc)
+    title = None
+    descr = None
+    color = 0x000000
+    color_custom = {
         'success': 0x00FF00,
         'failure': 0xFF0000,
     }
-    url=None
-    text=None
+    url = None
+    text = None
 
     # 送信者が自分自身である場合は弾く
     if message.author.id == client.user.id:
@@ -279,7 +279,7 @@ async def on_message(message):
 
     # ユーザごとの設定読込み
     USER_CONFIG_DATA = None
-    with open(USER_CONFIG, 'r', encoding='utf-8') as f:
+    with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
         USER_CONFIG_DATA = json.load(f)
 
 
