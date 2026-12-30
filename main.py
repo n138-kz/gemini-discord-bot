@@ -344,10 +344,25 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
         with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
             USER_CONFIG_DATA = json.load(f)
 
-        logger.info(USER_CONFIG_DATA)
+        guild_cfg = USER_CONFIG_DATA.get(f'{interaction.guild_id}')
+        channel_cfg = guild_cfg.get(f'{interaction.channel_id}') if isinstance(guild_cfg, dict) else None
+        user_cfg = channel_cfg.get(f'{interaction.user.id}') if isinstance(channel_cfg, dict) else None
+
+        apikey = user_cfg.get('apikey') if isinstance(user_cfg, dict) else None
+        apikey = channel_cfg.get('apikey') if apikey is None else apikey
+        aimodel = user_cfg.get('aimodel') if isinstance(user_cfg, dict) else None
+        aimodel = channel_cfg.get('aimodel') if apikey is None else aimodel
+
+        g_client = genai.Client(api_key = apikey)
+
+        g_response = g_client.models.generate_content(
+            model = aimodel,
+            contents = prompt,
+        )
+
         embed = discord.Embed(
             title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
-            description = "Not implement",
+            description = g_response.text,
             color = 0x00A968,
             timestamp = datetime.datetime.now(datetime.timezone.utc),
         )
