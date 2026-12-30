@@ -190,6 +190,10 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['global_name'] = interaction.user.global_name
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['nickname'] = getattr(interaction.user, "display_name", None)
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['apikey'] = apikey
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['apikey'] = apikey
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
         logger.info(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
