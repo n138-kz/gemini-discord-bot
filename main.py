@@ -56,6 +56,7 @@ import datetime
 from zoneinfo import ZoneInfo
 import math
 from dotenv import load_dotenv
+from google import genai
 
 APP_VERSION = '0.9'
 
