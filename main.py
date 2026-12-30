@@ -159,8 +159,8 @@ async def ping(interaction: discord.Interaction):
 
 @client.event
 async def on_ready():
-    logger.info('Invite link: https://discord.com/oauth2/authorize?client_id={}'.format(client.user.id))
     logger.info('Connect OK id: {0}'.format(client.user.id))
+    logger.info('Invite link: https://discord.com/oauth2/authorize?client_id={}&scope=bot'.format(client.user.id))
 
     # スラッシュコマンドを同期
     if True:
