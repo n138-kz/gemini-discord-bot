@@ -64,6 +64,11 @@ if len(TOKEN_DISCORD) > 0:
 else:
     raise ValueError('Require the token.discord')
 
+USER_CONFIG='/etc/custom/user.json'
+if not os.path.exists(USER_CONFIG):
+    with open(USER_CONFIG, 'w', encoding='utf-8') as f:
+        json.dump([], f, ensure_ascii=False, indent=4)
+
 intents = discord.Intents.default()
 intents.message_content = True
 intents.reactions = True

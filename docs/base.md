@@ -14,7 +14,7 @@ flowchart TB
   node_22["設定読込み"]
 
   node_101@{shape: doc, label: ".env"}
-  node_102@{shape: doc, label: "？"}
+  node_102@{shape: doc, label: "/etc/custom/user.json"}
 
   node_201[/"TOKEN_DISCORD"/]
   node_202[/"ユーザごとの設定"/]
