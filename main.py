@@ -127,6 +127,11 @@ async def help(interaction: discord.Interaction):
         value = "使用するAI modelを変更します。\nhttps://aistudio.google.com/docs#meet-the-models",
         inline = False,
     )
+    embed.add_field(
+        name = "/okgemini",
+        value = "Google Gemini AIによる生成を行います。",
+        inline = False,
+    )
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
 @tree.command(name = "ping", description = "Botのレイテンシを測定します。")
@@ -301,6 +306,52 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
             value = f'{model.name}\n({model.value})',
             inline = False
         )
+    except (Exception) as e:
+        tb = traceback.extract_tb(sys.exc_info()[2])[-1]
+        err_type = type(e).__name__
+        logger.error(f"[{err_type}] {tb.filename}:{tb.lineno} ({tb.name}) - {e}")
+
+        embed = discord.Embed(
+            title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
+            description = "Error Occurred",
+            color = 0xE0115F,
+            timestamp = datetime.datetime.now(datetime.timezone.utc),
+        )
+
+    await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
+
+@tree.command(name = "okgemini", description = "Google Gemini AIによる生成を行います。")
+async def googleai_3(interaction: discord.Interaction, prompt: str):
+    logger.info((
+        f'command: {interaction.command.name if interaction.command else None} '
+        f'user.id: {interaction.user.id} '
+        f'guild.id: {interaction.guild_id} '
+        f'channel.id: {interaction.channel_id} '
+    ))
+    logger.debug(f'command: {interaction.command.name if interaction.command else None}')
+    logger.debug(f'user.id: {interaction.user.id}')
+    logger.debug(f'user.username: {interaction.user.name}')
+    logger.debug(f'user.global_name: {interaction.user.global_name}')
+    logger.debug(f'user.nickname: {getattr(interaction.user, "display_name", None)}')
+    logger.debug(f'guild.id: {interaction.guild_id}')
+    logger.debug(f'guild.name: {interaction.guild.name if interaction.guild else None}')
+    logger.debug(f'channel.id: {interaction.channel_id}')
+    logger.debug(f'channel.name: {getattr(interaction.channel, "name", None)}')
+
+    try:
+        # ユーザごとの設定読込み
+        USER_CONFIG_DATA = None
+        with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
+            USER_CONFIG_DATA = json.load(f)
+
+        logger.info(USER_CONFIG_DATA)
+        embed = discord.Embed(
+            title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
+            description = "Not implement",
+            color = 0x00A968,
+            timestamp = datetime.datetime.now(datetime.timezone.utc),
+        )
+        embed.color = 0xE0115F
     except (Exception) as e:
         tb = traceback.extract_tb(sys.exc_info()[2])[-1]
         err_type = type(e).__name__
