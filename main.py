@@ -83,6 +83,15 @@ tree = discord.app_commands.CommandTree(client)
 async def loops():
     os.execv(sys.executable, [sys.executable] + sys.argv)
 
+@tree.command(name="help",description="コマンドヘルプを表示します。")
+async def help(interaction: discord.Interaction):
+    text = ''
+    text += ''
+    text += '/help\n'
+    text += f'Version: {APP_VERSION}\n'
+    text += '\n'
+    await interaction.response.send_message(text, ephemeral=True)#ephemeral=True→「これらはあなただけに表示されています」
+
 @tree.command(name="ping",description="Botのレイテンシを測定します。")
 async def ping(interaction: discord.Interaction):
     # Ping値を秒単位で取得
