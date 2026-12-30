@@ -192,7 +192,7 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
         with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
             USER_CONFIG_DATA = json.load(f)
 
-        logger.info(USER_CONFIG_DATA)
+        logger.debug(USER_CONFIG_DATA)
         USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo"))
         USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
@@ -204,7 +204,7 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['apikey'] = apikey
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
-        logger.info(USER_CONFIG_DATA)
+        logger.debug(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
             json.dump(USER_CONFIG_DATA, f, ensure_ascii = False, indent = 4)
@@ -273,7 +273,7 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
         with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
             USER_CONFIG_DATA = json.load(f)
 
-        logger.info(USER_CONFIG_DATA)
+        logger.debug(USER_CONFIG_DATA)
         USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo"))
         USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
@@ -285,7 +285,7 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = model.value
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['aimodel'] = model.value
-        logger.info(USER_CONFIG_DATA)
+        logger.debug(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
             json.dump(USER_CONFIG_DATA, f, ensure_ascii = False, indent = 4)
