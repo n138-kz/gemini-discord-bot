@@ -118,7 +118,7 @@ async def help(interaction: discord.Interaction):
     embed.add_field(name = "/ping", value = "Botのレイテンシを測定します。", inline = False)
     embed.add_field(
         name = "/authorize",
-        value = "Google Gemini AI tokenを設定します。再設定する場合もこちら",
+        value = "Google Gemini API Key を設定します。再設定する場合もこちら\nhttps://aistudio.google.com/api-keys",
         inline = False,
     )
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
