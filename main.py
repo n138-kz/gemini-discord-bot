@@ -379,7 +379,7 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
             timestamp = datetime.datetime.now(datetime.timezone.utc),
         )
 
-    await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
+    await interaction.response.send_message(embed = embed, ephemeral = False)# ephemeral = True → 「これらはあなただけに表示されています」
 
 @client.event
 async def on_ready():
