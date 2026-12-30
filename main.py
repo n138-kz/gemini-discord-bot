@@ -219,6 +219,97 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
 
     await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
 
+@tree.command(name = "modelchange", description = "使用するAI modelを変更します。")
+@discord.app_commands.choices(model=[
+    discord.app_commands.Choice(name="<default>gemini-3.1-flash-lite", value="gemini-3.1-flash-lite"),
+    discord.app_commands.Choice(name="[Gemini 4]gemini-4-carbon", value="gemini-4-carbon"),
+    discord.app_commands.Choice(name="[Gemini 4]gemini-4-neon", value="gemini-4-neon"),
+    discord.app_commands.Choice(name="[Gemini 4]gemini-helium", value="gemini-helium"),
+    discord.app_commands.Choice(name="[Gemini 4]gemini-live-1", value="gemini-live-1"),
+    discord.app_commands.Choice(name="[Gemini 4]gemini-live-duplex-1", value="gemini-live-duplex-1"),
+    discord.app_commands.Choice(name="[Gemini 4]gemini-4-live-translate", value="gemini-4-live-translate"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.8-flash", value="gemini-3.8-flash"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.8-live", value="gemini-3.8-live"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.8-live-extended-thinking", value="gemini-3.8-live-extended-thinking"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.6-flash", value="gemini-3.6-flash"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.5-flash-lite", value="gemini-3.5-flash-lite"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.1-flash-lite", value="gemini-3.1-flash-lite"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-nano-banana-3", value="gemini-nano-banana-3"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-nano-banana-2.1", value="gemini-nano-banana-2.1"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.1-flash-image", value="gemini-3.1-flash-image"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3.1-flash-lite-image", value="gemini-3.1-flash-lite-image"),
+    discord.app_commands.Choice(name="[Gemini 3]gemini-3-pro-image", value="gemini-3-pro-image"),
+])
+async def googleai_2(interaction: discord.Interaction, model: discord.app_commands.Choice[str]):
+    logger.info((
+        f'command: {interaction.command.name if interaction.command else None} '
+        f'user.id: {interaction.user.id} '
+        f'guild.id: {interaction.guild_id} '
+        f'channel.id: {interaction.channel_id} '
+    ))
+    logger.debug(f'command: {interaction.command.name if interaction.command else None}')
+    logger.debug(f'user.id: {interaction.user.id}')
+    logger.debug(f'user.username: {interaction.user.name}')
+    logger.debug(f'user.global_name: {interaction.user.global_name}')
+    logger.debug(f'user.nickname: {getattr(interaction.user, "display_name", None)}')
+    logger.debug(f'guild.id: {interaction.guild_id}')
+    logger.debug(f'guild.name: {interaction.guild.name if interaction.guild else None}')
+    logger.debug(f'channel.id: {interaction.channel_id}')
+    logger.debug(f'channel.name: {getattr(interaction.channel, "name", None)}')
+
+    try:
+        # ユーザごとの設定読込み
+        USER_CONFIG_DATA = None
+        with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
+            USER_CONFIG_DATA = json.load(f)
+
+        logger.info(USER_CONFIG_DATA)
+        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo"))
+        USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['global_name'] = interaction.user.global_name
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['nickname'] = getattr(interaction.user, "display_name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = model.value
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['aimodel'] = model.value
+        logger.info(USER_CONFIG_DATA)
+
+        with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
+            json.dump(USER_CONFIG_DATA, f, ensure_ascii = False, indent = 4)
+
+        embed = discord.Embed(
+            title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
+            description = "編集内容は全て注意深く記録されています。",
+            color = 0x00A968,
+            timestamp = datetime.datetime.now(datetime.timezone.utc),
+        )
+        embed.add_field(
+            name = 'apikey',
+            value = '未設定' if USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {}).get('apikey') is None else '設定済み',
+            inline = False
+        )
+        embed.add_field(
+            name = 'model',
+            value = f'{model.name}\n({model.value})',
+            inline = False
+        )
+    except (Exception) as e:
+        tb = traceback.extract_tb(sys.exc_info()[2])[-1]
+        err_type = type(e).__name__
+        logger.error(f"[{err_type}] {tb.filename}:{tb.lineno} ({tb.name}) - {e}")
+
+        embed = discord.Embed(
+            title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
+            description = "Error Occurred",
+            color = 0xE0115F,
+            timestamp = datetime.datetime.now(datetime.timezone.utc),
+        )
+
+    await interaction.response.send_message(embed = embed, ephemeral = True)# ephemeral = True → 「これらはあなただけに表示されています」
+
 @client.event
 async def on_ready():
     logger.info('Connect OK id: {0}'.format(client.user.id))
