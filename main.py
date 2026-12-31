@@ -347,6 +347,8 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
     logger.debug(f'channel.id: {interaction.channel_id}')
     logger.debug(f'channel.name: {getattr(interaction.channel, "name", None)}')
 
+    await interaction.response.defer(ephemeral=False)
+
     try:
         # ユーザごとの設定読込み
         USER_CONFIG_DATA = None
@@ -369,6 +371,10 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
             contents = prompt,
         )
 
+        response_text = g_response.text or ''
+        if len(response_text) > 4000:
+            response_text = response_text[:3997] + '...'
+
         embed = discord.Embed(
             title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
             description = g_response.text,
@@ -389,7 +395,7 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
             timestamp = datetime.datetime.now(datetime.timezone.utc),
         )
 
-    await interaction.response.send_message(embed = embed, ephemeral = False)# ephemeral = True → 「これらはあなただけに表示されています」
+    await interaction.followup.send(embed=embed, ephemeral=False)# ephemeral = True → 「これらはあなただけに表示されています」
 
 @client.event
 async def on_ready():
