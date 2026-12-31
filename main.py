@@ -375,21 +375,8 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
             color = 0x00A968,
             timestamp = datetime.datetime.now(datetime.timezone.utc),
         )
-        embed.add_field(
-            name = 'apikey',
-            value = '未設定' if USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {}).get('apikey') is None else '設定済み',
-            inline = False
-        )
-        embed.add_field(
-            name = 'model',
-            value = f'{aimodel}',
-            inline = False
-        )
-        embed.add_field(
-            name = 'prompt',
-            value = f'{prompt}',
-            inline = False
-        )
+        embed.add_field(name = 'model', value = f'{aimodel}', inline = False)
+        embed.add_field(name = 'prompt', value = f'{prompt}', inline = False)
     except (Exception) as e:
         tb = traceback.extract_tb(sys.exc_info()[2])[-1]
         err_type = type(e).__name__
