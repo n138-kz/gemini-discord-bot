@@ -1,5 +1,5 @@
 services:
-  discord-emv-core:
+  discord-env-core:
     build:
       context: .
       dockerfile: ./build-env/Dockerfile
