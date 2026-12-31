@@ -424,6 +424,7 @@ async def on_ready():
         logger.info('Started: Sync Tree Commands')
 
     if True:
+        logger.info('Starting: Loop Task')
         loops.start()
         logger.info('Started: Loop Task')
 
