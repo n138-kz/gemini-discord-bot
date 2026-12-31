@@ -202,7 +202,7 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
             USER_CONFIG_DATA = json.load(f)
 
         logger.debug(USER_CONFIG_DATA)
-        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo"))
+        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
         USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
@@ -283,7 +283,7 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
             USER_CONFIG_DATA = json.load(f)
 
         logger.debug(USER_CONFIG_DATA)
-        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo"))
+        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
         USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
