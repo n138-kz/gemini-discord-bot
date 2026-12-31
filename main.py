@@ -77,9 +77,16 @@ if not os.path.exists(USER_CONFIG):
     with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
         json.dump({}, f, ensure_ascii = False, indent = 4)
 
+TEST_GUILD = None
+
 logger.info(f'develop_mode: {os.environ.get('develop_mode', 0)}')
 if int(os.environ.get('develop_mode', 0)) == 1:
     APP_VERSION += f'-dev-r{datetime.datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y%m%d-%H%M%S")}'
+    TEST_GUILD = os.environ.get('TEST_GUILD_ID', '').strip()
+    if TEST_GUILD.isdigit():
+        TEST_GUILD = discord.Object(id=int(TEST_GUILD))
+    else:
+        logger.warning('TEST_GUILD_ID is missing or invalid; skipping guild object creation')
 logger.info(f'APP_VERSION: {APP_VERSION}')
 
 intents = discord.Intents.default()
@@ -403,7 +410,16 @@ async def on_ready():
     logger.info('Invite link: https://discord.com/oauth2/authorize?client_id={}&scope=bot'.format(client.user.id))
 
     # スラッシュコマンドを同期
-    if True:
+    logger.info('Starting: Sync Tree Commands')
+    if int(os.environ.get('develop_mode', 0)) == 1:
+        if TEST_GUILD is not None:
+            tree.clear_commands(guild = TEST_GUILD)
+            tree.copy_global_to(guild = TEST_GUILD)
+            await tree.sync(guild = TEST_GUILD)
+            logger.info(f'Started: Sync Tree Commands: guild: {TEST_GUILD.id}')
+        else:
+            logger.warning('develop_mode is enabled, but TEST_GUILD is None; skipping guild sync')
+    else:
         await tree.sync()
         logger.info('Started: Sync Tree Commands')
 
