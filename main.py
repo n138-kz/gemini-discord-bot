@@ -211,8 +211,8 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['apikey'] = apikey
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['apikey'] = apikey
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
+        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['apikey'] = apikey
+        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['aimodel'] = 'gemini-3.1-flash-lite'
         logger.debug(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
@@ -292,8 +292,8 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
         USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = model.value
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['aimodel'] = model.value
+        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
+        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['aimodel'] = model.value
         logger.debug(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
