@@ -218,6 +218,10 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
             json.dump(USER_CONFIG_DATA, f, ensure_ascii = False, indent = 4)
 
+        guild_cfg = USER_CONFIG_DATA.get(f'{interaction.guild_id}')
+        channel_cfg = guild_cfg.get(f'{interaction.channel_id}') if isinstance(guild_cfg, dict) else None
+        user_cfg = channel_cfg.get(f'{interaction.user.id}') if isinstance(channel_cfg, dict) else None
+
         embed = discord.Embed(
             title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
             description = "編集内容は全て注意深く記録されています。",
@@ -299,6 +303,14 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
             json.dump(USER_CONFIG_DATA, f, ensure_ascii = False, indent = 4)
 
+        guild_cfg = USER_CONFIG_DATA.get(f'{interaction.guild_id}')
+        channel_cfg = guild_cfg.get(f'{interaction.channel_id}') if isinstance(guild_cfg, dict) else None
+        user_cfg = channel_cfg.get(f'{interaction.user.id}') if isinstance(channel_cfg, dict) else None
+
+        apikey = user_cfg.get('apikey') if isinstance(user_cfg, dict) else None
+        if apikey is None and isinstance(channel_cfg, dict):
+            apikey = channel_cfg.get('apikey')
+
         embed = discord.Embed(
             title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
             description = "編集内容は全て注意深く記録されています。",
@@ -360,9 +372,14 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
         user_cfg = channel_cfg.get(f'{interaction.user.id}') if isinstance(channel_cfg, dict) else None
 
         apikey = user_cfg.get('apikey') if isinstance(user_cfg, dict) else None
-        apikey = channel_cfg.get('apikey') if apikey is None else apikey
+        if apikey is None and isinstance(channel_cfg, dict):
+            apikey = channel_cfg.get('apikey')
+
         aimodel = user_cfg.get('aimodel') if isinstance(user_cfg, dict) else None
-        aimodel = channel_cfg.get('aimodel') if apikey is None else aimodel
+        if aimodel is None and isinstance(channel_cfg, dict):
+            aimodel = channel_cfg.get('aimodel')
+        if not aimodel:
+            aimodel = 'gemini-3.1-flash-lite'
 
         g_client = genai.Client(api_key = apikey)
 
