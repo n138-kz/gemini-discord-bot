@@ -307,7 +307,7 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
         )
         embed.add_field(
             name = 'apikey',
-            value = '未設定' if USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {}).get('apikey') is None else '設定済み',
+            value = '未設定' if apikey is None else '設定済み',
             inline = False
         )
         embed.add_field(
