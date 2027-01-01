@@ -496,31 +496,15 @@ async def on_message_edit(before, after):
         return
     # 送信者がbotである場合は弾く
     if after.author.bot:
-        logger.warning('Message author is BOT: {}({})'.format(
-            after.author.name,
-            after.author.id,
-        ))
+        logger.warning(f'Message author is BOT: {after.author.name}(author.id: {after.author.id})')
         return
     # テキストチャンネルのみ処理
     if after.channel.type != discord.ChannelType.text:
         logger.warning('Channel type is not text channel')
         return
     # メッセージ受取り
-    logger.info('on_message_edit author: {}({}) guild:{} channel:{}'.format(
-        after.author.name,
-        after.author.id,
-        after.guild.id,
-        after.channel.id,
-    ))
-    logger.debug('on_message_edit author: {}({}) guild:{}({}) channel:{}({}) content:{}'.format(
-        after.author.name,
-        after.author.id,
-        after.guild.id,
-        after.guild.name,
-        after.channel.id,
-        after.channel.name,
-        after.content,
-    ))
+    logger.info(f'on_message_edit author: {after.author.name}({after.author.id}) guild:{after.guild.id} channel:{after.channel.id}')
+    logger.debug(f'on_message_edit author: {after.author.name}({after.author.id}) guild:{after.guild.id}({after.guild.name}) channel:{after.channel.id}({after.channel.name}) content:{after.content}')
 
 @client.event
 async def on_message(message):
@@ -541,10 +525,7 @@ async def on_message(message):
         return
     # 送信者がbotである場合は弾く
     if message.author.bot:
-        logger.warning('Message author is BOT: {}({})'.format(
-            message.author.name,
-            message.author.id,
-        ))
+        logger.warning(f'Message author is BOT: {message.author.name}({message.author.id})')
         return
     # テキストチャンネルのみ処理
     if message.channel.type != discord.ChannelType.text:
