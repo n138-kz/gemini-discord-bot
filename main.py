@@ -508,18 +508,6 @@ async def on_message_edit(before, after):
 
 @client.event
 async def on_message(message):
-    # 変数初期化
-    timeu = datetime.datetime.now(datetime.timezone.utc)
-    title = None
-    descr = None
-    color = 0x000000
-    color_custom = {
-        'success': 0x00FF00,
-        'failure': 0xFF0000,
-    }
-    url = None
-    text = None
-
     # 送信者が自分自身である場合は弾く
     if message.author.id == client.user.id:
         return
@@ -531,12 +519,6 @@ async def on_message(message):
     if message.channel.type != discord.ChannelType.text:
         logger.warning('Channel type is not text channel')
         return
-
-    # ユーザごとの設定読込み
-    USER_CONFIG_DATA = None
-    with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
-        USER_CONFIG_DATA = json.load(f)
-
 
 # botを起動
 def main():
