@@ -494,14 +494,17 @@ async def on_message_edit(before, after):
     # 送信者が自分自身である場合は弾く
     if after.author.id == client.user.id:
         return
+
     # 送信者がbotである場合は弾く
     if after.author.bot:
         logger.warning(f'Message author is BOT: {after.author.name}(author.id: {after.author.id})')
         return
+
     # テキストチャンネルのみ処理
     if after.channel.type != discord.ChannelType.text:
         logger.warning('Channel type is not text channel')
         return
+
     # メッセージ受取り
     logger.info(f'on_message_edit author: {after.author.name}({after.author.id}) guild:{after.guild.id} channel:{after.channel.id}')
     logger.debug(f'on_message_edit author: {after.author.name}({after.author.id}) guild:{after.guild.id}({after.guild.name}) channel:{after.channel.id}({after.channel.name}) content:{after.content}')
@@ -511,10 +514,12 @@ async def on_message(message):
     # 送信者が自分自身である場合は弾く
     if message.author.id == client.user.id:
         return
+
     # 送信者がbotである場合は弾く
     if message.author.bot:
         logger.warning(f'Message author is BOT: {message.author.name}({message.author.id})')
         return
+
     # テキストチャンネルのみ処理
     if message.channel.type != discord.ChannelType.text:
         logger.warning('Channel type is not text channel')
@@ -523,6 +528,7 @@ async def on_message(message):
 # botを起動
 def main():
     logger.info('Connecting to Discord API')
+
     try:
         client.run(TOKEN_DISCORD)
     except discord.errors.PrivilegedIntentsRequired:
