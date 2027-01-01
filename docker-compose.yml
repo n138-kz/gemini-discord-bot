@@ -1,15 +1,28 @@
 services:
-  discord-emv-core:
+  discord-env-core:
     build:
       context: .
       dockerfile: ./build-env/Dockerfile
-    restart: always
+    restart: unless-stopped
+    init: true
+    environment:
+      - TZ=Asia/Tokyo
     volumes:
       - type: bind
-        source: ./
-        target: /media/
+        source: .
+        target: /media
         read_only: true
+        bind:
+          create_host_path: true
       - type: bind
-        source: ./log/
-        target: /log/custom/
+        source: ./app_log
+        target: /log/custom
         read_only: false
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./app_etc
+        target: /etc/custom
+        read_only: false
+        bind:
+          create_host_path: true

@@ -43,6 +43,8 @@
 - [![](https://www.google.com/s2/favicons?size=64&domain=https://discord.com)Discord公式リファレンス](https://discord.com/developers/docs/topics/oauth2)
 - [![](https://www.google.com/s2/favicons?size=64&domain=https://discord.com)discord.py APIリファレンス](https://discordpy.readthedocs.io/ja/latest/api.html)
 - [![](https://www.google.com/s2/favicons?size=64&domain=https://github.com)gemini-discord-bot](https://github.com/n138-kz/Discord-Bot-Template/)
+- [![](https://www.google.com/s2/favicons?size=64&domain=https://aistudio.google.com)Google AI Studio/API keys](https://aistudio.google.com/api-keys)
+- [![](https://www.google.com/s2/favicons?size=64&domain=https://aistudio.google.com)Google AI Studio/Meet the models](https://aistudio.google.com/docs#meet-the-models)
 
 ## License
 

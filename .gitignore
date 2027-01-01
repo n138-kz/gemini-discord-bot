@@ -9,6 +9,9 @@ backup/
 *.log
 log/
 
+app_etc/
+app_log/
+
 # Secret files
 *.env
 .secret
