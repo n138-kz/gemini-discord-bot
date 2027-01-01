@@ -58,7 +58,7 @@ import math
 from dotenv import load_dotenv
 from google import genai
 
-APP_VERSION = '0.9'
+APP_VERSION = '1.0'
 INIT_TIME = datetime.datetime.now(datetime.timezone.utc)
 
 logger.info(datetime.datetime.now(ZoneInfo("Asia/Tokyo")))
