@@ -122,7 +122,7 @@ async def help(interaction: discord.Interaction):
     embed = discord.Embed(
         title = "/help",
         description = f"Version: {APP_VERSION}",
-        timestamp = INIT_TIME
+        timestamp = datetime.datetime.now(datetime.timezone.utc),
     )
     embed.add_field(name = "/help", value = "コマンドヘルプを表示します。", inline = False)
     embed.add_field(name = "/ping", value = "Botのレイテンシを測定します。", inline = False)
