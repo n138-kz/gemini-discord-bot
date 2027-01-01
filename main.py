@@ -202,17 +202,14 @@ async def googleai_1(interaction: discord.Interaction, apikey: str):
             USER_CONFIG_DATA = json.load(f)
 
         logger.debug(USER_CONFIG_DATA)
-        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
+        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
         USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['global_name'] = interaction.user.global_name
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['nickname'] = getattr(interaction.user, "display_name", None)
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['apikey'] = apikey
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
-        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['apikey'] = apikey
-        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['aimodel'] = 'gemini-3.1-flash-lite'
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['global_name'] = interaction.user.global_name
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['nickname'] = getattr(interaction.user, "display_name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['apikey'] = apikey
+        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.user.id}']['aimodel'] = 'gemini-3.1-flash-lite'
         logger.debug(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
@@ -282,30 +279,41 @@ async def googleai_2(interaction: discord.Interaction, model: discord.app_comman
         with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
             USER_CONFIG_DATA = json.load(f)
 
+        if not isinstance(USER_CONFIG_DATA, dict):
+            USER_CONFIG_DATA = {}
+
         logger.debug(USER_CONFIG_DATA)
-        USER_CONFIG_DATA.setdefault(f'{interaction.guild_id}', {}).setdefault(f'{interaction.channel_id}', {}).setdefault(f'{interaction.user.id}', {})['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
-        USER_CONFIG_DATA[f'{interaction.guild_id}']['name'] = interaction.guild.name if interaction.guild else None
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}']['name'] = getattr(interaction.channel, "name", None)
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['username'] = interaction.user.name
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['global_name'] = interaction.user.global_name
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['nickname'] = getattr(interaction.user, "display_name", None)
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['name'] = getattr(interaction.user, "display_name", None)
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
-        USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}']['aimodel'] = model.value
-        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['apikey'] = USER_CONFIG_DATA[f'{interaction.guild_id}'][f'{interaction.channel_id}'][f'{interaction.user.id}'].get('apikey')
-        USER_CONFIG_DATA[f'{interaction.guild_id}'].setdefault(f'{interaction.user.id}', {})['aimodel'] = model.value
+
+        guild_key = str(interaction.guild_id)
+        user_key = str(interaction.user.id)
+
+        guild_cfg = USER_CONFIG_DATA.setdefault(guild_key, {})
+        if not isinstance(guild_cfg, dict):
+            guild_cfg = {}
+            USER_CONFIG_DATA[guild_key] = guild_cfg
+        guild_cfg['name'] = interaction.guild.name if interaction.guild else None
+
+        user_cfg = guild_cfg.get(user_key)
+        if not isinstance(user_cfg, dict):
+            user_cfg = {}
+            guild_cfg[user_key] = user_cfg
+
+        existing_apikey = user_cfg.get('apikey')
+
+        user_cfg['created_at'] = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
+        user_cfg['username'] = interaction.user.name
+        user_cfg['global_name'] = interaction.user.global_name
+        user_cfg['nickname'] = getattr(interaction.user, "display_name", None)
+        user_cfg['name'] = getattr(interaction.user, "display_name", None)
+        user_cfg['apikey'] = existing_apikey
+        user_cfg['aimodel'] = model.value
+
         logger.debug(USER_CONFIG_DATA)
 
         with open(USER_CONFIG, 'w', encoding = 'utf-8') as f:
             json.dump(USER_CONFIG_DATA, f, ensure_ascii = False, indent = 4)
 
-        guild_cfg = USER_CONFIG_DATA.get(f'{interaction.guild_id}')
-        channel_cfg = guild_cfg.get(f'{interaction.channel_id}') if isinstance(guild_cfg, dict) else None
-        user_cfg = channel_cfg.get(f'{interaction.user.id}') if isinstance(channel_cfg, dict) else None
-
-        apikey = user_cfg.get('apikey') if isinstance(user_cfg, dict) else None
-        if apikey is None and isinstance(channel_cfg, dict):
-            apikey = channel_cfg.get('apikey')
+        apikey = user_cfg.get('apikey')
 
         embed = discord.Embed(
             title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
@@ -363,19 +371,21 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
         with open(USER_CONFIG, 'r', encoding = 'utf-8') as f:
             USER_CONFIG_DATA = json.load(f)
 
-        guild_cfg = USER_CONFIG_DATA.get(f'{interaction.guild_id}')
-        channel_cfg = guild_cfg.get(f'{interaction.channel_id}') if isinstance(guild_cfg, dict) else None
-        user_cfg = channel_cfg.get(f'{interaction.user.id}') if isinstance(channel_cfg, dict) else None
+        guild_cfg = USER_CONFIG_DATA.get(str(interaction.guild_id))
+        user_cfg = guild_cfg.get(str(interaction.user.id)) if isinstance(guild_cfg, dict) else None
 
         apikey = user_cfg.get('apikey') if isinstance(user_cfg, dict) else None
-        if apikey is None and isinstance(channel_cfg, dict):
-            apikey = channel_cfg.get('apikey')
+        if not apikey:
+            embed = discord.Embed(
+                title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
+                description = "Google Gemini AI API Key が未設定です。先に `/authorize` で設定してください。",
+                color = 0xE0115F,
+                timestamp = datetime.datetime.now(datetime.timezone.utc),
+            )
+            await interaction.followup.send(embed = embed, ephemeral = True)
+            return
 
-        aimodel = user_cfg.get('aimodel') if isinstance(user_cfg, dict) else None
-        if aimodel is None and isinstance(channel_cfg, dict):
-            aimodel = channel_cfg.get('aimodel')
-        if not aimodel:
-            aimodel = 'gemini-3.1-flash-lite'
+        aimodel = (user_cfg.get('aimodel') if isinstance(user_cfg, dict) else None) or 'gemini-3.1-flash-lite'
 
         g_client = genai.Client(api_key = apikey)
 
@@ -389,13 +399,14 @@ async def googleai_3(interaction: discord.Interaction, prompt: str):
             response_text = response_text[:3997] + '...'
 
         embed = discord.Embed(
-            title = f"/{interaction.command.name if interaction.command else 'Unknown'}",
-            description = g_response.text,
-            color = 0x00A968,
-            timestamp = datetime.datetime.now(datetime.timezone.utc),
+            title=f"/{interaction.command.name if interaction.command else 'Unknown'}",
+            description=response_text,
+            color=0x00A968,
+            timestamp=datetime.datetime.now(datetime.timezone.utc),
         )
+        prompt_text = prompt if len(prompt) <= 1024 else prompt[:1021] + '...'
         embed.add_field(name = 'model', value = f'{aimodel}', inline = False)
-        embed.add_field(name = 'prompt', value = f'{prompt}', inline = False)
+        embed.add_field(name = 'prompt', value = f'{prompt_text}', inline = False)
     except (Exception) as e:
         tb = traceback.extract_tb(sys.exc_info()[2])[-1]
         err_type = type(e).__name__
